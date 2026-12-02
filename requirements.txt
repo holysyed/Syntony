@@ -1,0 +1,9 @@
+# Install PyTorch FIRST with a CUDA build matching your GPU.
+# RTX 50-series (Blackwell, e.g. RTX 5050) needs CUDA 12.8+ wheels:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+transformers>=4.44
+accelerate>=0.33
+bitsandbytes>=0.45
+datasets>=2.20
+pandas
+matplotlib
