@@ -8,6 +8,33 @@
 
 A research and benchmarking pipeline (**Syntony**) developed to systematically quantify and optimize Large Language Model (LLM) autoregressive inference on resource-constrained consumer GPUs (specifically the **NVIDIA GeForce RTX 5050 Laptop GPU**, Blackwell architecture).
 
+## Project documents
+
+- [Syntony Part 7 (PDF)](docs/Syntony-Part-7.pdf)
+- [Syntony Part 7 (editable Word document)](docs/Syntony-Part-7.docx) — modified after the PDF, so it may include later edits.
+- [LLM inference report (PDF)](docs/Syntony-inference-report.pdf)
+- [Project presentation](Performance_Optimization_LLM_Inference_Final.pptx)
+
+## How the program works
+
+Syntony downloads a Hugging Face causal language model and loads it on a CUDA GPU in FP16, INT8, or INT4 precision. It runs a fixed collection of prompts with KV caching enabled and disabled, recording memory use, generation speed, time to first token, and time between tokens. By default it also measures perplexity on WikiText-2 and checks a small set of factual questions. The results are saved as CSV and JSON, with a chart for comparison.
+
+Quantization reduces the precision of model weights and can lower memory requirements. KV caching keeps intermediate attention values during generation to reduce repeated computation. Both techniques can affect speed and memory differently depending on the model, hardware and workload.
+
+### Advantages
+
+- Compares multiple precision and cache settings through one repeatable command.
+- Records latency, throughput, memory, and quality indicators together.
+- Produces a table and chart that make experiment results easier to compare.
+
+### Limitations
+
+- Requires a compatible NVIDIA CUDA GPU and sufficient GPU memory. INT8 and INT4 depend on a compatible bitsandbytes installation.
+- Downloads model weights and, for the default quality checks, a dataset. The initial run requires internet access and storage.
+- Results depend on the selected hardware, software versions, model, prompts, and generated token count.
+- The included factual question set is small and perplexity is one quality measure. Neither establishes broad model accuracy.
+- The checked-in benchmark results describe a specific experiment and should be reproduced before drawing conclusions for another device.
+
 ---
 
 ## Academic Project Details
