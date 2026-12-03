@@ -11,7 +11,7 @@ A research and benchmarking pipeline (**Syntony**) developed to systematically q
 ## Project documents
 
 - [Syntony Part 7 (PDF)](docs/Syntony-Part-7.pdf)
-- [Syntony Part 7 (editable Word document)](docs/Syntony-Part-7.docx) — modified after the PDF, so it may include later edits.
+- [Syntony Part 7 (editable Word document)](docs/Syntony-Part-7.docx) — editable version of the report.
 - [LLM inference report (PDF)](docs/Syntony-inference-report.pdf)
 - [Project presentation](Performance_Optimization_LLM_Inference_Final.pptx)
 
